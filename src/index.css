@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Cambria, 'Times New Roman', Georgia, serif;
+  --font-serif: Cambria, 'Times New Roman', Georgia, serif;
+  --font-mono: Cambria, 'Times New Roman', Georgia, serif;
+}
+
+@layer base {
+  *, *::before, *::after {
+    font-family: Cambria, 'Times New Roman', Georgia, serif !important;
+  }
+
+  html, body {
+    font-family: Cambria, 'Times New Roman', Georgia, serif !important;
+    @apply bg-[#0B0F19] text-slate-200 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom scrollbar for high density UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Print Overrides for Official A4 Paper (21 x 29.7 cm / 210mm x 297mm) */
+@page {
+  size: A4 portrait; /* 210mm x 297mm */
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Cambria, 'Times New Roman', Georgia, serif !important;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force Cambria font on all printed elements */
+  *, *::before, *::after {
+    font-family: Cambria, 'Times New Roman', Georgia, serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide UI components during printing */
+  .no-print, .print\:hidden {
+    display: none !important;
+  }
+
+  /* Page breaks for A4 document sheets */
+  .page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+  .print\:border-none {
+    border: none !important;
+  }
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+  .print\:m-0 {
+    margin: 0 !important;
+  }
+  .print\:bg-white {
+    background-color: #ffffff !important;
+  }
+  .print\:text-black {
+    color: #000000 !important;
+  }
+}
+

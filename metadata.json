@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix PT. FAIRA YUMN ATMAJAYA - Sistem Laporan Harian \u0026 Proyek",
+  "description": "Sistem Pelaporan Laporan Harian Lapangan Konstruksi 2 Halaman A4, Profil Proyek, Request For Work (RFW), Pengaturan Kop Surat \u0026 Footer Alamat untuk PT. FAIRA YUMN ATMAJAYA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Insert after Laporan Harian Riwayat View (line 378)
+sed -i '/<LaporanHarianRiwayatView/i \            {currentRoute === "laporan-mingguan.index" && (\n              <LaporanMingguanIndexView\n                navigate={navigate}\n                currentUser={currentUser}\n              />\n            )}\n            {currentRoute === "laporan-mingguan.create" && (\n              <LaporanMingguanCreateView\n                navigate={navigate}\n              />\n            )}\n            {currentRoute === "laporan-mingguan.show" && (\n              <LaporanMingguanShowView\n                id={activeId || ""}\n                navigate={navigate}\n              />\n            )}\n' src/App.tsx
