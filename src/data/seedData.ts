@@ -24,6 +24,16 @@ export const initialUsers: User[] = [
 
   // 2. User Role (Pelaksana Lapangan / Input Pelaporan Saja)
   {
+    id: 'usr-suciarmadi',
+    name: 'Suci Armadi',
+    email: 'suciarmadi@fairayumn.co.id',
+    password: '@user123',
+    role: 'user',
+    jabatan: 'Pelaksana Lapangan',
+    instansi: 'PT. FAIRA YUMN ATMAJAYA',
+    allowed_projects: ['proj-1'],
+  },
+  {
     id: 'usr-2',
     name: 'Handrian Putra A.',
     email: 'user@fairayumn.co.id',

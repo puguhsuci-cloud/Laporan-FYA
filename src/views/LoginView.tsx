@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, Lock, Mail, AlertCircle, KeyRound } from 'lucide-react';
 import { User } from '../types';
 import { storage } from '../utils/storage';
+import { initialUsers } from '../data/seedData';
 
 interface LoginViewProps {
   onLoginSuccess: (user: User) => void;
@@ -23,10 +24,15 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
       return;
     }
 
+    // Always fetch freshest users list from storage
     const currentUsers = storage.getUsers();
 
-    // 1. Match by exact email
-    let matchedUser = currentUsers.find((u) => u.email.trim().toLowerCase() === cleanInput);
+    // 1. Match by exact email or username prefix (e.g. 'suciarmadi' or 'suciarmadi@fairayumn.co.id')
+    let matchedUser = currentUsers.find(
+      (u) =>
+        u.email.trim().toLowerCase() === cleanInput ||
+        u.email.trim().toLowerCase().split('@')[0] === cleanInput
+    );
 
     // 2. Match by user's full name or ID
     if (!matchedUser) {
@@ -35,6 +41,19 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
           u.name.trim().toLowerCase() === cleanInput ||
           (u.id && u.id.trim().toLowerCase() === cleanInput)
       );
+    }
+
+    // 3. Fallback: check initialUsers directly if localStorage was out-of-sync
+    if (!matchedUser) {
+      matchedUser = initialUsers.find(
+        (u) =>
+          u.email.trim().toLowerCase() === cleanInput ||
+          u.email.trim().toLowerCase().split('@')[0] === cleanInput ||
+          u.name.trim().toLowerCase() === cleanInput
+      );
+      if (matchedUser) {
+        storage.saveUser(matchedUser);
+      }
     }
 
     if (!matchedUser) {
