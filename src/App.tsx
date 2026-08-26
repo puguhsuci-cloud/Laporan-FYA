@@ -35,6 +35,8 @@ import { UtilizationShowView } from './views/UtilizationShowView';
 import { UserManagementView } from './views/UserManagementView';
 import { MaterialUsageReportView } from './views/MaterialUsageReportView';
 
+import { setupFirebaseSync } from './lib/firebaseSync';
+
 export function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(() =>
     storage.getUser()
@@ -113,6 +115,10 @@ export function App() {
       }
     }, 900000);
   }, [currentUser]);
+
+  useEffect(() => {
+    setupFirebaseSync(refreshData);
+  }, []);
 
   useEffect(() => {
     if (!currentUser) return; // Don't track if not logged in

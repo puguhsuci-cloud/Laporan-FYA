@@ -1,0 +1,151 @@
+{
+  "project": {
+    "name": "faira-yumn",
+    "services": {
+      "firestore": true,
+      "auth": true
+    }
+  },
+  "firestore": {
+    "collections": [
+      {
+        "name": "users",
+        "description": "User profiles and RBAC roles",
+        "document": {
+          "fields": [
+            { "name": "email", "type": "string", "description": "User email address" },
+            { "name": "role", "type": "string", "description": "RBAC role: superuser, user, konsultan, instansi" },
+            { "name": "name", "type": "string", "description": "User full name" },
+            { "name": "jabatan", "type": "string", "description": "User job title" },
+            { "name": "instansi", "type": "string", "description": "Company or Institution name" },
+            { "name": "allowed_projects", "type": "array", "items": { "type": "string" }, "description": "List of project IDs this user can access" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superuser'"
+        }
+      },
+      {
+        "name": "projects",
+        "description": "Construction projects",
+        "document": {
+          "fields": [
+            { "name": "nama_proyek", "type": "string" },
+            { "name": "status", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "reports",
+        "description": "Various reports (daily, weekly, rfw, rfi, material_approvals) grouped or split. We will split them by collection as they are distinct.",
+        "document": {
+          "fields": []
+        }
+      },
+      {
+        "name": "laporan_harian",
+        "description": "Daily reports",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "laporan_mingguan",
+        "description": "Weekly reports",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "rfw",
+        "description": "Request for Work / BAP",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "rfi",
+        "description": "Request for Information",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "material_approvals",
+        "description": "Material Approvals",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "utilizations",
+        "description": "Utilization Reports",
+        "document": {
+          "fields": [
+            { "name": "project_id", "type": "string" }
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      },
+      {
+        "name": "company_settings",
+        "description": "Company settings",
+        "document": {
+          "fields": [
+          ]
+        },
+        "security": {
+          "read": "request.auth != null",
+          "write": "request.auth != null"
+        }
+      }
+    ]
+  },
+  "auth": {
+    "roles": [
+      { "name": "superuser", "description": "Full access" },
+      { "name": "user", "description": "Standard user, can create reports" },
+      { "name": "konsultan", "description": "Consultant, can review reports" },
+      { "name": "instansi", "description": "Client, can view reports" }
+    ],
+    "customClaims": ["role"]
+  }
+}

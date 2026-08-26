@@ -594,6 +594,10 @@ export const storage = {
     return this.getAllLaporanMingguan().find((r) => r.id === id);
   },
 
+  setLaporanMingguan(reports: import('../types').LaporanMingguan[]): void {
+    localStorage.setItem('faira_laporan_mingguan', JSON.stringify(reports));
+  },
+
   saveLaporanMingguan(report: import('../types').LaporanMingguan) {
     const reports = this.getAllLaporanMingguan();
     const existingIdx = reports.findIndex((r) => r.id === report.id);
