@@ -141,12 +141,6 @@ export const storage = {
         if (existingIdx === -1) {
           sanitized.push(seed);
           hasNewSeed = true;
-        } else if (seed.password && seed.password !== 'user123' && seed.password !== 'admin123' && seed.password !== 'konsultan123' && seed.password !== 'ppk123') {
-          // Sync specific custom password if defined
-          if (sanitized[existingIdx].password !== seed.password) {
-            sanitized[existingIdx].password = seed.password;
-            hasNewSeed = true;
-          }
         }
       });
       if (hasNewSeed) {
