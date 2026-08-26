@@ -23,6 +23,7 @@ import {
 import { storage } from '../utils/storage';
 import { DocumentSignersSection } from '../components/DocumentSignersSection';
 import { PdfAttachmentUploader } from '../components/PdfAttachmentUploader';
+import { DatePicker } from '../components/DatePicker';
 
 interface RfwCreateViewProps {
   projects: ProjectProfile[];
@@ -400,11 +401,12 @@ export const RfwCreateView: React.FC<RfwCreateViewProps> = ({
               <label className="block text-slate-400 font-mono text-[11px] mb-1">
                 TGL. MULAI KONTRAK
               </label>
-              <input
-                type="text"
+              <DatePicker
                 value={tglMulaiKontrak}
-                onChange={(e) => setTglMulaiKontrak(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 text-xs focus:border-sky-500 outline-none"
+                onChange={(val) => setTglMulaiKontrak(val)}
+                format="id-medium"
+                placeholder="mis. 20 Juli 2026"
+                inputClassName="bg-slate-900 text-xs py-1.5"
               />
             </div>
             <div>
@@ -466,22 +468,24 @@ export const RfwCreateView: React.FC<RfwCreateViewProps> = ({
               <label className="block text-slate-400 font-mono text-[11px] mb-1">
                 TGL. REQUEST
               </label>
-              <input
-                type="text"
+              <DatePicker
                 value={tglRequest}
-                onChange={(e) => setTglRequest(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 text-xs focus:border-sky-500 outline-none"
+                onChange={(val) => setTglRequest(val)}
+                format="id-medium"
+                placeholder="mis. 28 Juli 2026"
+                inputClassName="bg-slate-900 text-xs py-1.5"
               />
             </div>
             <div>
               <label className="block text-slate-400 font-mono text-[11px] mb-1">
                 TGL. MULAI ITEM PEKERJAAN
               </label>
-              <input
-                type="text"
+              <DatePicker
                 value={tglMulaiItem}
-                onChange={(e) => setTglMulaiItem(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 text-xs font-bold text-emerald-400 focus:border-sky-500 outline-none"
+                onChange={(val) => setTglMulaiItem(val)}
+                format="id-medium"
+                placeholder="mis. 29 Juli 2026"
+                inputClassName="bg-slate-900 text-xs py-1.5 font-bold text-emerald-400"
               />
             </div>
             <div>

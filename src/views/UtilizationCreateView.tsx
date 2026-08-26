@@ -16,6 +16,7 @@ import {
   UtilizationItem,
   UtilizationSummary,
 } from '../types';
+import { DatePicker } from '../components/DatePicker';
 
 interface UtilizationCreateViewProps {
   navigate: (route: string, id?: string) => void;
@@ -294,12 +295,13 @@ export const UtilizationCreateView: React.FC<UtilizationCreateViewProps> = ({
               <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                 PERIODE MULAI <span className="text-rose-400">*</span>
               </label>
-              <input
-                type="date"
+              <DatePicker
                 value={periodeMulai}
-                onChange={(e) => setPeriodeMulai(e.target.value)}
+                onChange={(val) => setPeriodeMulai(val)}
+                format="iso"
+                placeholder="Pilih Periode Mulai..."
                 required
-                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/70 text-xs font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
+                inputClassName="bg-slate-950/70 text-xs font-mono"
               />
             </div>
 
@@ -307,12 +309,13 @@ export const UtilizationCreateView: React.FC<UtilizationCreateViewProps> = ({
               <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                 PERIODE SELESAI <span className="text-rose-400">*</span>
               </label>
-              <input
-                type="date"
+              <DatePicker
                 value={periodeSelesai}
-                onChange={(e) => setPeriodeSelesai(e.target.value)}
+                onChange={(val) => setPeriodeSelesai(val)}
+                format="iso"
+                placeholder="Pilih Periode Selesai..."
                 required
-                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/70 text-xs font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
+                inputClassName="bg-slate-950/70 text-xs font-mono"
               />
             </div>
           </div>

@@ -398,10 +398,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Card 1: Profil Proyek */}
         <div
           onClick={() => {
-            if (!isViewerOnly) navigate('projects.index');
+            if (isSuperuser) navigate('projects.index');
           }}
           className={`bg-[#111827] p-4 rounded-xl border border-slate-800 flex items-center justify-between transition-all ${
-            !isViewerOnly ? 'hover:border-sky-500/50 cursor-pointer' : 'cursor-default'
+            isSuperuser ? 'hover:border-sky-500/50 cursor-pointer' : 'cursor-default'
           }`}
         >
           <div>
@@ -409,7 +409,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {projects.length}
             </div>
             <div className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-              Profil Proyek
+              {isSuperuser ? 'Master Proyek' : 'Proyek Ditugaskan'}
             </div>
           </div>
           <div className="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 flex items-center justify-center">

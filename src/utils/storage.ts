@@ -32,14 +32,27 @@ const USERS_LIST_KEY = 'faira_users_list_v2';
 const COMPANY_SETTINGS_KEY = 'faira_company_settings_v2';
 
 export const storage = {
-  _filterByAllowedProjects<T extends { project_id?: string }>(items: T[]): T[] {
+  _filterByAllowedProjects<T extends { project_id?: string; nama_paket?: string; nama_proyek?: string; nama_kontrak?: string }>(items: T[]): T[] {
     const currentUser = this.getUser();
     if (currentUser && currentUser.role !== 'superuser') {
-      const allowed = currentUser.allowed_projects || [];
-      if (allowed.length === 0) return items;
-      return items.filter(item => {
+      const allowed = Array.isArray(currentUser.allowed_projects) && currentUser.allowed_projects.length > 0
+        ? currentUser.allowed_projects
+        : ['proj-1'];
+      
+      const allProjects = this.getAllProjects();
+      const allowedNames = allProjects
+        .filter((p) => allowed.includes(p.id))
+        .map((p) => (p.nama_proyek || '').toLowerCase().trim());
+
+      return items.filter((item) => {
         const pid = item.project_id || 'proj-1';
-        return allowed.includes(pid);
+        if (allowed.includes(pid)) return true;
+        
+        const title = (item.nama_paket || item.nama_proyek || item.nama_kontrak || '').toLowerCase().trim();
+        if (title && allowedNames.some((an) => an && (title.includes(an) || an.includes(title)))) {
+          return true;
+        }
+        return false;
       });
     }
     return items;
@@ -54,14 +67,21 @@ export const storage = {
     try {
       const u: User = JSON.parse(raw);
       if (u) {
+        // Sync with real-time users list from storage so any permission/allowed_projects updates take effect immediately
+        const allUsers = this.getUsers();
+        const freshUser = allUsers.find(
+          (user) => user.id === u.id || user.email.toLowerCase() === u.email.toLowerCase()
+        );
+        const active = freshUser || u;
         const validRoles: UserRole[] = ['superuser', 'user', 'konsultan', 'instansi'];
-        u.role = validRoles.includes(u.role) ? u.role : 'user';
-        if (!u.password) {
-          if (u.role === 'superuser') u.password = 'admin123';
-          else if (u.role === 'konsultan') u.password = 'konsultan123';
-          else if (u.role === 'instansi') u.password = 'ppk123';
-          else u.password = 'user123';
+        active.role = validRoles.includes(active.role) ? active.role : 'user';
+        if (!active.password) {
+          if (active.role === 'superuser') active.password = 'admin123';
+          else if (active.role === 'konsultan') active.password = 'konsultan123';
+          else if (active.role === 'instansi') active.password = 'ppk123';
+          else active.password = 'user123';
         }
+        return active;
       }
       return u;
     } catch {
@@ -235,9 +255,13 @@ export const storage = {
     const allProjects = this.getAllProjects();
     const currentUser = this.getUser();
     
-    if (currentUser && currentUser.role !== 'superuser' && currentUser.allowed_projects && currentUser.allowed_projects.length > 0) {
-      const filtered = allProjects.filter(p => currentUser.allowed_projects?.includes(p.id));
-      return filtered.length > 0 ? filtered : allProjects;
+    if (currentUser && currentUser.role !== 'superuser') {
+      const allowed = Array.isArray(currentUser.allowed_projects) && currentUser.allowed_projects.length > 0
+        ? currentUser.allowed_projects
+        : ['proj-1'];
+      
+      const filtered = allProjects.filter((p) => allowed.includes(p.id));
+      return filtered.length > 0 ? filtered : (allProjects.length > 0 ? [allProjects[0]] : []);
     }
 
     return allProjects;
@@ -569,7 +593,7 @@ export const storage = {
 
   getLaporanMingguan(): import('../types').LaporanMingguan[] {
     const items = this.getAllLaporanMingguan();
-    return items;
+    return this._filterByAllowedProjects(items);
   },
 
   getLaporanMingguanById(id: string): import('../types').LaporanMingguan | undefined {

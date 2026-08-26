@@ -26,6 +26,7 @@ import { MataPembayaranPickerModal } from '../components/MataPembayaranPickerMod
 import { sampleMaterialPhotoRebar, sampleMaterialPhotoCement, sampleMaterialPhotoSand } from '../data/seedData';
 import { DocumentSignersSection } from '../components/DocumentSignersSection';
 import { PdfAttachmentUploader } from '../components/PdfAttachmentUploader';
+import { DatePicker } from '../components/DatePicker';
 
 interface MaterialApprovalCreateViewProps {
   existingApproval?: MaterialApproval;
@@ -348,12 +349,13 @@ export const MaterialApprovalCreateView: React.FC<MaterialApprovalCreateViewProp
               <label className="block text-[11px] font-mono text-slate-400 mb-1">
                 Tanggal Pengajuan *
               </label>
-              <input
-                type="text"
-                required
+              <DatePicker
                 value={tanggal}
-                onChange={(e) => setTanggal(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono outline-none focus:border-sky-500"
+                onChange={(val) => setTanggal(val)}
+                format="id-medium"
+                placeholder="Pilih Tanggal..."
+                required
+                inputClassName="bg-slate-950 font-mono text-xs"
               />
             </div>
 

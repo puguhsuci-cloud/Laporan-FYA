@@ -87,13 +87,10 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentU
       return;
     }
 
-    const allProj = storage.getAllProjects();
-    const finalAllowedProjects =
-      role === 'superuser'
-        ? []
-        : allowedProjects.length > 0
-        ? allowedProjects
-        : allProj.map((p) => p.id);
+    if (role !== 'superuser' && allowedProjects.length === 0) {
+      alert('Mohon pilih setidaknya 1 proyek yang dapat diakses oleh user ini.');
+      return;
+    }
 
     const savedUser: User = {
       id: editingUser ? editingUser.id : `usr-${Date.now()}`,
@@ -103,12 +100,19 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentU
       role: role,
       jabatan: jabatan.trim(),
       instansi: instansi.trim(),
-      allowed_projects: finalAllowedProjects,
+      allowed_projects: role === 'superuser' ? [] : allowedProjects,
     };
 
     storage.saveUser(savedUser);
+    
+    // If updating currently active user, update active session immediately
+    if (currentUser && (currentUser.id === savedUser.id || currentUser.email.toLowerCase() === savedUser.email.toLowerCase())) {
+      storage.setUser(savedUser);
+    }
+
     setIsModalOpen(false);
     refreshUsers();
+    onUserChanged();
   };
 
   const handleDeleteUser = (id: string, userName: string) => {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, Building, Users } from 'lucide-react';
 import { storage } from '../utils/storage';
 import { ProjectProfile, LaporanMingguan, ProjectSigner, LaporanMingguanBOQ } from '../types';
+import { DatePicker } from '../components/DatePicker';
 
 interface Props {
   navigate: (route: string, id?: string) => void;
@@ -188,22 +189,22 @@ export const LaporanMingguanCreateView: React.FC<Props> = ({ navigate }) => {
             </div>
             <div>
               <label className="block text-[11px] font-mono text-slate-400 mb-1">Tanggal Mulai (Periode)</label>
-              <input
-                type="text"
+              <DatePicker
                 value={periodeStart}
-                onChange={e => setPeriodeStart(e.target.value)}
-                placeholder="04 Agustus 2026"
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"
+                onChange={(val) => setPeriodeStart(val)}
+                format="id-medium"
+                placeholder="Contoh: 04 Agustus 2026"
+                inputClassName="bg-slate-900 text-xs"
               />
             </div>
             <div>
               <label className="block text-[11px] font-mono text-slate-400 mb-1">Tanggal Akhir (Periode)</label>
-              <input
-                type="text"
+              <DatePicker
                 value={periodeEnd}
-                onChange={e => setPeriodeEnd(e.target.value)}
-                placeholder="10 Agustus 2026"
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none"
+                onChange={(val) => setPeriodeEnd(val)}
+                format="id-medium"
+                placeholder="Contoh: 10 Agustus 2026"
+                inputClassName="bg-slate-900 text-xs"
               />
             </div>
           </div>

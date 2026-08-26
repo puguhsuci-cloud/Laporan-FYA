@@ -15,6 +15,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { ProjectProfile, RequestForInformation, RfiStatus } from '../types';
+import { DatePicker } from '../components/DatePicker';
 
 interface RfiCreateViewProps {
   projects: ProjectProfile[];
@@ -218,22 +219,24 @@ export const RfiCreateView: React.FC<RfiCreateViewProps> = ({
 
             <div>
               <label className="block text-slate-400 font-mono mb-1">Tanggal Pengajuan:</label>
-              <input
-                type="date"
+              <DatePicker
                 value={formData.tanggal_pengajuan || ''}
-                onChange={(e) => setFormData({ ...formData, tanggal_pengajuan: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 font-mono focus:border-amber-500 outline-none"
+                onChange={(val) => setFormData({ ...formData, tanggal_pengajuan: val })}
+                format="iso"
+                placeholder="Pilih Tanggal Pengajuan..."
                 required
+                inputClassName="bg-slate-950 font-mono focus:border-amber-500"
               />
             </div>
 
             <div>
               <label className="block text-slate-400 font-mono mb-1">Target Jawaban Dibutuhkan:</label>
-              <input
-                type="date"
+              <DatePicker
                 value={formData.tanggal_target_jawaban || ''}
-                onChange={(e) => setFormData({ ...formData, tanggal_target_jawaban: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 font-mono focus:border-amber-500 outline-none"
+                onChange={(val) => setFormData({ ...formData, tanggal_target_jawaban: val })}
+                format="iso"
+                placeholder="Pilih Target Tanggal..."
+                inputClassName="bg-slate-950 font-mono focus:border-amber-500"
               />
             </div>
 

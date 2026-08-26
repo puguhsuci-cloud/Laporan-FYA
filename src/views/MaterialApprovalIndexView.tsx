@@ -63,7 +63,10 @@ export const MaterialApprovalIndexView: React.FC<MaterialApprovalIndexViewProps>
       selectedStatus === 'ALL' || item.status === selectedStatus;
 
     const matchesProject =
-      selectedProject === 'ALL' || item.project_id === selectedProject || (item.nama_proyek || '').includes(selectedProject);
+      selectedProject === 'ALL' ||
+      (item.project_id || 'proj-1') === selectedProject ||
+      item.nama_proyek === selectedProject ||
+      projects.find((p) => p.id === selectedProject)?.nama_proyek === item.nama_proyek;
 
     return matchesSearch && matchesStatus && matchesProject;
   });

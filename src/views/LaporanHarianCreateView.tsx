@@ -36,7 +36,9 @@ import {
 } from '../types';
 import { MataPembayaranPickerModal } from '../components/MataPembayaranPickerModal';
 import { MaterialAlatPickerModal } from '../components/MaterialAlatPickerModal';
+import { DatePicker } from '../components/DatePicker';
 import { splitVolSat, combineVolSat } from '../utils/volSatHelper';
+import { storage } from '../utils/storage';
 
 interface LaporanHarianCreateViewProps {
   projects: ProjectProfile[];
@@ -475,15 +477,17 @@ export const LaporanHarianCreateView: React.FC<LaporanHarianCreateViewProps> = (
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sky-400 font-bold text-xs uppercase tracking-wider">
               <Building className="w-4 h-4" />
-              <span>PILIH REFRENSI PROFIL PROYEK</span>
+              <span>PILIH REFERENSI PROFIL PROYEK</span>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('projects.index')}
-              className="text-[11px] text-sky-400 hover:text-sky-300 underline cursor-pointer"
-            >
-              + Kelola Master Profil Proyek
-            </button>
+            {storage.getUser()?.role === 'superuser' && (
+              <button
+                type="button"
+                onClick={() => navigate('projects.index')}
+                className="text-[11px] text-sky-400 hover:text-sky-300 underline cursor-pointer"
+              >
+                + Kelola Master Profil Proyek
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -567,23 +571,23 @@ export const LaporanHarianCreateView: React.FC<LaporanHarianCreateViewProps> = (
               <label className="block text-slate-400 mb-1 font-bold">
                 Tgl. KONTRAK
               </label>
-              <input
-                type="text"
+              <DatePicker
                 value={tanggalKontrak}
-                onChange={(e) => setTanggalKontrak(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"
+                onChange={(val) => setTanggalKontrak(val)}
+                format="id-medium"
+                placeholder="Contoh: 20 Juli 2026"
               />
             </div>
             <div>
               <label className="block text-slate-400 mb-1 font-bold">
                 HARI, TANGGAL LAPORAN *
               </label>
-              <input
-                type="text"
+              <DatePicker
                 value={hariTanggal}
-                onChange={(e) => setHariTanggal(e.target.value)}
+                onChange={(val) => setHariTanggal(val)}
+                format="id-full"
+                placeholder="Contoh: Rabu, 29 Juli 2026"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"
               />
             </div>
             <div>

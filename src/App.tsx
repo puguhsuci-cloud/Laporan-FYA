@@ -372,7 +372,7 @@ export function App() {
 
             {currentRoute === 'projects.index' && (
               <ProjectProfileView
-                projects={projects}
+                projects={storage.getAllProjects()}
                 onSaveProject={handleSaveProject}
                 onDeleteProject={handleDeleteProject}
                 navigate={navigate}

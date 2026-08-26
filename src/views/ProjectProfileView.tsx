@@ -22,6 +22,7 @@ import {
 import { ProjectProfile } from '../types';
 import { storage } from '../utils/storage';
 import { KopSuratUploaderModal } from '../components/KopSuratUploaderModal';
+import { DatePicker } from '../components/DatePicker';
 
 interface ProjectProfileViewProps {
   projects: ProjectProfile[];
@@ -717,13 +718,12 @@ export const ProjectProfileView: React.FC<ProjectProfileViewProps> = ({
                     <label className="block text-slate-400 mb-1 font-bold">
                       TANGGAL KONTRAK *
                     </label>
-                    <input
-                      type="text"
+                    <DatePicker
                       value={tanggalKontrak}
-                      onChange={(e) => setTanggalKontrak(e.target.value)}
+                      onChange={(val) => setTanggalKontrak(val)}
+                      format="id-medium"
                       placeholder="e.g. 20 Juli 2026"
                       required
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 focus:outline-none focus:border-sky-500"
                     />
                   </div>
 
@@ -826,12 +826,11 @@ export const ProjectProfileView: React.FC<ProjectProfileViewProps> = ({
                     </div>
                     <div>
                       <label className="block text-slate-400 mb-1 font-bold">TANGGAL SPMK</label>
-                      <input
-                        type="text"
+                      <DatePicker
                         value={tanggalSpmk}
-                        onChange={(e) => setTanggalSpmk(e.target.value)}
+                        onChange={(val) => setTanggalSpmk(val)}
+                        format="id-medium"
                         placeholder="e.g. 21 Juli 2026"
-                        className="w-full px-3 py-1.5 rounded bg-slate-950 border border-slate-700 text-slate-200"
                       />
                     </div>
                     <div>
@@ -846,12 +845,11 @@ export const ProjectProfileView: React.FC<ProjectProfileViewProps> = ({
                     </div>
                     <div>
                       <label className="block text-slate-400 mb-1 font-bold">TANGGAL KONTRAK KONSULTAN</label>
-                      <input
-                        type="text"
+                      <DatePicker
                         value={tanggalKontrakKonsultan}
-                        onChange={(e) => setTanggalKontrakKonsultan(e.target.value)}
+                        onChange={(val) => setTanggalKontrakKonsultan(val)}
+                        format="id-medium"
                         placeholder="e.g. 15 Juli 2026"
-                        className="w-full px-3 py-1.5 rounded bg-slate-950 border border-slate-700 text-slate-200"
                       />
                     </div>
                     <div>
@@ -866,12 +864,11 @@ export const ProjectProfileView: React.FC<ProjectProfileViewProps> = ({
                     </div>
                     <div>
                       <label className="block text-slate-400 mb-1 font-bold">TANGGAL SPMK KONSULTAN</label>
-                      <input
-                        type="text"
+                      <DatePicker
                         value={tanggalSpmkKonsultan}
-                        onChange={(e) => setTanggalSpmkKonsultan(e.target.value)}
+                        onChange={(val) => setTanggalSpmkKonsultan(val)}
+                        format="id-medium"
                         placeholder="e.g. 16 Juli 2026"
-                        className="w-full px-3 py-1.5 rounded bg-slate-950 border border-slate-700 text-slate-200"
                       />
                     </div>
                   </div>

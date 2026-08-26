@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Save, Info, FileCheck2, Calendar, FileText } from 'lucide-react';
 import { BapDocument } from '../types';
+import { DatePicker } from '../components/DatePicker';
 
 interface BapCreateViewProps {
   navigate: (route: string, id?: string) => void;
@@ -204,12 +205,13 @@ export const BapCreateView: React.FC<BapCreateViewProps> = ({
               <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                 TANGGAL BAP <span className="text-rose-400">*</span>
               </label>
-              <input
-                type="date"
+              <DatePicker
                 value={tanggalBap}
-                onChange={(e) => setTanggalBap(e.target.value)}
+                onChange={(val) => setTanggalBap(val)}
+                format="iso"
+                placeholder="Pilih Tanggal BAP..."
                 required
-                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/70 text-xs font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
+                inputClassName="bg-slate-950/70 text-xs font-mono"
               />
             </div>
 
@@ -245,12 +247,13 @@ export const BapCreateView: React.FC<BapCreateViewProps> = ({
               <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                 TANGGAL SURAT PERMOHONAN <span className="text-rose-400">*</span>
               </label>
-              <input
-                type="date"
+              <DatePicker
                 value={tanggalSuratPermohonan}
-                onChange={(e) => setTanggalSuratPermohonan(e.target.value)}
+                onChange={(val) => setTanggalSuratPermohonan(val)}
+                format="iso"
+                placeholder="Pilih Tanggal Surat Permohonan..."
                 required
-                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/70 text-xs font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
+                inputClassName="bg-slate-950/70 text-xs font-mono"
               />
             </div>
           </div>

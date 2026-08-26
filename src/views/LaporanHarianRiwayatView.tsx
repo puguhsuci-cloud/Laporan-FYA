@@ -50,8 +50,9 @@ export const LaporanHarianRiwayatView: React.FC<LaporanHarianRiwayatViewProps> =
 
     const matchProject =
       selectedProjectFilter === 'ALL' ||
-      r.project_id === selectedProjectFilter ||
-      r.nama_paket === selectedProjectFilter;
+      (r.project_id || 'proj-1') === selectedProjectFilter ||
+      r.nama_paket === selectedProjectFilter ||
+      projects.find((p) => p.id === selectedProjectFilter)?.nama_proyek === r.nama_paket;
 
     return matchSearch && matchProject;
   });
